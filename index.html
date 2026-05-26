@@ -28,9 +28,33 @@
             margin: 0 auto;
         }
 
+        /* Переключатель языков */
+        .lang-switcher {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .lang-btn {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s ease;
+        }
+
+        .lang-btn.active {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+
         header {
             text-align: center;
-            padding: 40px 0 20px 0;
+            padding: 20px 0;
             border-bottom: 2px solid var(--border-color);
             margin-bottom: 30px;
         }
@@ -109,11 +133,6 @@
             color: #fff;
         }
 
-        .badge-night {
-            background-color: #57606f;
-            color: #fff;
-        }
-
         .flex-list {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -135,19 +154,52 @@
             border-top: 1px solid var(--border-color);
             padding-top: 20px;
         }
+
+        /* Классы для переключения видимости */
+        .lang-ru, .lang-lv {
+            display: none;
+        }
+        
+        body.ru-active .lang-ru {
+            display: block;
+        }
+        
+        body.lv-active .lang-lv {
+            display: block;
+        }
+        
+        /* Специфический фикс для flex-list (гридов) */
+        body.ru-active .flex-list.lang-ru {
+            display: grid;
+        }
+        body.lv-active .flex-list.lang-lv {
+            display: grid;
+        }
     </style>
 </head>
-<body>
+<body class="ru-active">
 
 <div class="container">
+    
+    <!-- Переключатель языка -->
+    <div class="lang-switcher">
+        <button class="lang-btn active" onclick="setLang('ru')">RU</button>
+        <button class="lang-btn" onclick="setLang('lv')">LV</button>
+    </div>
+
     <header>
-        <h1>Мальчишник в Турции 🇹🇷</h1>
-        <div class="subtitle">30 апреля – 3 мая | Отель: Diamond Elite Hotel & Spa (Adults Only)</div>
+        <h1 class="lang-ru">Мальчишник в Турции 🇹🇷</h1>
+        <h1 class="lang-lv">Vecpuišu ballīte Turcijā 🇹🇷</h1>
+        <div class="subtitle lang-ru">30 апреля – 3 мая | Отель: Diamond Elite Hotel & Spa (Adults Only)</div>
+        <div class="subtitle lang-lv">30. aprīlis – 3. maijs | Viesnīca: Diamond Elite Hotel & Spa (Adults Only)</div>
     </header>
 
     <!-- БЛОК: ЧТО БРАТЬ С СОБОЙ -->
-    <h2>🎒 Базовый Чек-лист (Что брать)</h2>
-    <div class="card flex-list">
+    <h2 class="lang-ru">🎒 Базовый Чек-лист (Что брать)</h2>
+    <h2 class="lang-lv">🎒 Bāzes čaklapa (Ko ņemt līdzi)</h2>
+    
+    <!-- RU Чек-лист -->
+    <div class="card flex-list lang-ru">
         <div>
             <h3>Документы & Финансы</h3>
             <ul>
@@ -171,7 +223,7 @@
             <ul>
                 <li>Длинные джинсы / штаны (обязательно!)</li>
                 <li>Приличная рубашка / поло</li>
-                <li>Легкая куртка / худи (вечером у моря прохладно)</li>
+                <li>Легкая куртка / худи (вечером прохладно)</li>
             </ul>
         </div>
         <div>
@@ -185,83 +237,177 @@
         </div>
     </div>
 
+    <!-- LV Čaklapa -->
+    <div class="card flex-list lang-lv">
+        <div>
+            <h3>Dokumenti & Finanses</h3>
+            <ul>
+                <li><strong>Latvijas pase</strong> (ID-karte NEDER!)</li>
+                <li>Medicīniskā apdrošināšana</li>
+                <li>Skaidra nauda: sīki EUR / USD (tējas naudai un taksim)</li>
+                <li>Bankas karte</li>
+            </ul>
+        </div>
+        <div>
+            <h3>Dienas drēbes (Pludmale)</h3>
+            <ul>
+                <li>Peldšorti (vismaz 2 pāri)</li>
+                <li>Šorti + krekli (3-4 maiņas)</li>
+                <li>Cepure / Panama / Saulesbrilles 😎</li>
+                <li>Iešļūcenes + ērtas botes</li>
+            </ul>
+        </div>
+        <div>
+            <h3>Vakara drēbes (Klubi)</h3>
+            <ul>
+                <li>Garās džinsas / bikses (obligāti!)</li>
+                <li>Pieklājīgs krekls / polo krekliņš</li>
+                <li>Vieglā jaka / hūdijs (vakaros pie jūras ir vēss)</li>
+            </ul>
+        </div>
+        <div>
+            <h3>Aptieciņa & Kosmētika</h3>
+            <ul>
+                <li>Pretsaules krēms (SPF 30+)</li>
+                <li>Pantenols (gadījumam "es neapdegšu")</li>
+                <li>Aktīvā ogle / Ibumetins / No-špa</li>
+                <li>Plāksteri</li>
+            </ul>
+        </div>
+    </div>
+
     <!-- БЛОК: АКТИВНОСТИ -->
-    <h2>🎯 Дневные активности</h2>
+    <h2 class="lang-ru">🎯 Дневные активности</h2>
+    <h2 class="lang-lv">🎯 Dienas aktivitātes</h2>
     
     <div class="card">
-        <span class="badge badge-active">Экстрим на весь день</span>
+        <span class="badge badge-active lang-ru">Экстрим на весь день</span>
+        <span class="badge badge-active lang-lv">Ekstrēms visai dienai</span>
         <h3>3-in-1: Whitewater Rafting, Buggy/Quad Safari & Zipline</h3>
-        <p>Выглядит круто, забирает весь день. Отличный способ вытрясти из себя вечерний алкоголь в горах.</p>
+        <p class="lang-ru">Выглядит круто, забирает весь день. Отличный способ вытрясти из себя вечерний алкоголь в горах.</p>
+        <p class="lang-lv">Izskatās jaudīgi, aizņem visu dienu. Lielisks veids, kā kalnos izpurināt no sevis iepriekšējā vakara alkoholu.</p>
         <ul>
-            <li><strong>Тайминг:</strong> ~10 часов.</li>
-            <li><strong>Плюсы:</strong> Включен трансфер прямо из отеля + ланч.</li>
+            <li class="lang-ru"><strong>Тайминг:</strong> ~10 часов.</li>
+            <li class="lang-lv"><strong>Laiks:</strong> ~10 stundas.</li>
+            <li class="lang-ru"><strong>Плюсы:</strong> Включен трансфер прямо из отеля + ланч.</li>
+            <li class="lang-lv"><strong>Plusi:</strong> Iekļauts transfērs no viesnīcas + pusdienas.</li>
         </ul>
     </div>
 
     <div class="card">
-        <span class="badge badge-active">Полдня в море</span>
+        <span class="badge badge-active lang-ru">Полдня в море</span>
+        <span class="badge badge-active lang-lv">Pusdieta jūrā</span>
         <h3>Side: Scuba Diving with Expert Diving Option</h3>
-        <p>Дайвинг, лодка, чилл в море и ланч.</p>
+        <p class="lang-ru">Дайвинг, лодка, чилл в море и ланч.</p>
+        <p class="lang-lv">Daivings, laiva, čills jūrā un pusdienas.</p>
         <ul>
-            <li><strong>Тайминг:</strong> ~5 часов.</li>
-            <li><strong>Важно:</strong> Нет трансфера в пакете, нужно добираться до порта самим.</li>
+            <li class="lang-ru"><strong>Тайминг:</strong> ~5 часов.</li>
+            <li class="lang-lv"><strong>Laiks:</strong> ~5 stundas.</li>
+            <li class="lang-ru"><strong>Важно:</strong> Нет трансфера в пакете, нужно добираться до порта самим.</li>
+            <li class="lang-lv"><strong>Svarīgi:</strong> Nav iekļauts transfērs, līdz ostai jātiek pašiem.</li>
         </ul>
     </div>
 
     <!-- БЛОК: НОЧНАЯ ЖИЗНЬ -->
-    <h2>🌙 Ночной тусэ + Прогулка по городу</h2>
+    <h2 class="lang-ru">🌙 Ночной тусэ + Прогулка по городу</h2>
+    <h2 class="lang-lv">🌙 Nakts dzīve + Pilsētas pastaiga</h2>
     
     <div class="card">
-        <h3>🍻 Разогрев (Бары в Старом Сиде)</h3>
-        <p>Баров в старом городе куча, все находятся рядом (в основном на пешеходной барной улице). Фейс-контроля тут нет, парней пускают изи.</p>
+        <h3 class="lang-ru">🍻 Разогрев (Бары в Старом Сиде)</h3>
+        <h3 class="lang-lv">🍻 Iesildīšanās (Bāri Vecajā Sidē)</h3>
+        <p class="lang-ru">Баров в старом городе куча, все находятся рядом (в основном на пешеходной барной улице). Фейс-контроля тут нет, парней пускают изи.</p>
+        <p class="lang-lv">Bāru vecpilsētā ir čum un mudž, visi atrodas blakus (galvenokārt uz gājēju bāru ielas). Feiskontroles te nav, džekus laiž iekšā bez problēmām.</p>
         <ul>
-            <li><strong>The Royal Castle Pub</strong> — европейский паб, пиво, экраны с футболом.</li>
-            <li><strong>Kiss Bar Side Turkey</strong> — заряженное место, громкая поп/рок музыка, караоке, дичь.</li>
-            <li><strong>Old Town Pub Bistro</strong> — уютное место на узких улочках, живой звук, зачетные бургеры.</li>
+            <li><strong>The Royal Castle Pub</strong> <span class="lang-ru">— европейский паб, пиво, экраны с футболом.</span><span class="lang-lv">— eiropiešu pabs, alus, ekrāni futbolam.</span></li>
+            <li><strong>Kiss Bar Side Turkey</strong> <span class="lang-ru">— заряженное место, громкая поп/рок музыка, караоке, дичь.</span><span class="lang-lv">— uzlādēta vieta, skaļa pop/roka mūzika, karaoke, jautrība.</span></li>
+            <li><strong>Old Town Pub Bistro</strong> <span class="lang-ru">— уютное место на узких улочках, живой звук, зачетные бургеры.</span><span class="lang-lv">— mājīga vieta šaurās ieliņās, dzīvā mūzika, labi burgeri.</span></li>
         </ul>
     </div>
 
     <div class="card">
-        <h3>🔥 Главные Клубы (Топ-2)</h3>
+        <h3 class="lang-ru">🔥 Главные Клубы (Топ-2)</h3>
+        <h3 class="lang-lv">🔥 Galvenie Klubi (Top-2)</h3>
         <ul>
-            <li><strong>Karma Restaurant & Night Club</strong> — главная открытая площадка прямо у моря.</li>
-            <li><strong>Liman Restaurant Lounge Club</strong> — лаунж, который ночью превращается в плотный танцпол.</li>
+            <li><strong>Karma Restaurant & Night Club</strong> <span class="lang-ru">— главная открытая площадка прямо у моря.</span><span class="lang-lv">— galvenā brīvdabas deju grīda tieši pie jūras.</span></li>
+            <li><strong>Liman Restaurant Lounge Club</strong> <span class="lang-ru">— лаунж, который ночью превращается в плотный танцпол.</span><span class="lang-lv">— launžs, kas naktī pārvēršas par jaudīgu deju grīdu.</span></li>
         </ul>
 
         <div class="important-note">
-            <h4>⚠️ Важная инфа по клубам (Face Control / Damsız):</h4>
-            <p>Чисто мужскую компанию (stag group) охрана на входе скорее всего развернет, чтобы не создавать перекос. 
+            <h4 class="lang-ru">⚠️ Важная инфа по клубам (Face Control / Damsız):</h4>
+            <h4 class="lang-lv">⚠️ Svarīga info par klubiem (Face Control / Damsız):</h4>
+            
+            <p class="lang-ru">Чисто мужскую компанию (stag group) охрана на входе скорее всего развернет, чтобы не создавать перекос. 
             <br><strong>Как обходим:</strong> Букаем VIP-стол (бистро) заранее. Стоит ориентировочно <strong>150–300 евро</strong> на всю банду, вся сумма идет в депозит на напитки/алкоголь. Для мальчишника это идеальный и надежный варик.</p>
+            
+            <p class="lang-lv">Tīru vīriešu kompāniju (stag group) apsardze pie ieejas visdrīzāk pagriezīs atpakaļ, lai nebūtu disbalanss. 
+            <br><strong>Kā apejam:</strong> Bukojam VIP galdu (bistro) iepriekš. Maksā aptuveni <strong>150–300 eiro</strong> uz visu bandu, visa summa iet depozītā dzērieniem/alkoholam. Vecpuišu ballītei tas ir ideāls un drošs variants.</p>
         </div>
     </div>
 
     <!-- БЛОК: ОТЕЛЬ -->
-    <h2>🏨 Что делать в самом отеле (Diamond Elite)</h2>
+    <h2 class="lang-ru">🏨 Что делать в самом отеле (Diamond Elite)</h2>
+    <h2 class="lang-lv">🏨 Ko darīt pašā viesnīcā (Diamond Elite)</h2>
     <div class="card">
-        <p>Отель Adults Only (без детей), инфраструктура позволяет нормально провести день:</p>
+        <p class="lang-ru">Отель Adults Only (без детей), инфраструктура позволяет нормально провести день:</p>
+        <p class="lang-lv">Viesnīca Adults Only (bez bērniem), infrastruktūra ļauj normāli pavadīt dienu:</p>
         <ul>
-            <li><strong>Пляж:</strong> Отель на 2-й линии, каждые пару минут ходит бесплатный шаттл. На пляже есть свой All-Inc бар с пивом и едой.</li>
-            <li><strong>Пляжный волейбол:</strong> Собирается на пляже отеля дважды в день (10:30 и 15:30).</li>
-            <li><strong>Водное поло & Горки:</strong> Игры проходят в главном бассейне. Есть несколько водных горок.</li>
-            <li><strong>Восстановление:</strong> Бесплатный хаммам и сауна в СПА-зоне (мастхэв с утра).</li>
-            <li><strong>Трансфер на тусовки:</strong> Отельные аниматоры в 23:30 часто собирают группы и везут всех желающих в клубы Сиде/Аланьи на автобусе, а ночью привозят обратно.</li>
+            <li class="lang-ru"><strong>Пляж:</strong> Отель на 2-й линии, каждые пару минут ходит бесплатный шаттл. На пляже есть свой All-Inc бар с пивом и едой.</li>
+            <li class="lang-lv"><strong>Pludmale:</strong> Viesnīca 2. līnijā, ik pēc pāris minūtēm kursē bezmaksas transports. Pludmalē ir savs All-Inc bārs ar alu un ēdienu.</li>
+            
+            <li class="lang-ru"><strong>Пляжный волейбол:</strong> Собирается на пляже отеля дважды в день (10:30 и 15:30).</li>
+            <li class="lang-lv"><strong>Pludmales volejbols:</strong> Pulcējas viesnīcas pludmalē divreiz dienā (10:30 un 15:30).</li>
+            
+            <li class="lang-ru"><strong>Водное поло & Горки:</strong> Игры проходят в главном бассейне. Есть несколько водных горок.</li>
+            <li class="lang-lv"><strong>Ūdenspolo & Slidkalniņi:</strong> Spēles notiek galvenajā baseinā. Ir vairāki ūdens slidkalniņi.</li>
+            
+            <li class="lang-ru"><strong>Восстановление:</strong> Бесплатный хаммам и сауна в СПА-зоне (мастхэв с утра).</li>
+            <li class="lang-lv"><strong>Atjaunošanās:</strong> Bezmaksas hammams un sauna SPA zonā (must-have no rīta).</li>
+            
+            <li class="lang-ru"><strong>Трансфер на тусовки:</strong> Отельные аниматоры в 23:30 часто собирают группы и везут всех желающих в клубы Сиде/Аланьи на автобусе, а ночью привозят обратно.</li>
+            <li class="lang-lv"><strong>Transfērs uz tusiņiem:</strong> Viesnīcas animatori plkst. 23:30 bieži vāc grupas un ved visus gribētājus uz Sidis/Alanjas klubiem ar autobusu, bet naktī atved atpakaļ.</li>
         </ul>
     </div>
 
     <!-- БЛОК: ТРАНСПОРТ -->
-    <h2>🚌 Логистика и Транспорт</h2>
+    <h2 class="lang-ru">🚌 Логистика и Транспорт</h2>
+    <h2 class="lang-lv">🚌 Loģistika un Transports</h2>
     <div class="card">
-        <p>В Google Картах транспорт тут не отображается. Варианта два:</p>
+        <p class="lang-ru">В Google Картах транспорт тут не отображается. Варианта два:</p>
+        <p class="lang-lv">Google kartēs transports šeit neuzrādās. Ir divi varianti:</p>
         <ul>
-            <li><strong>Долмуш (Маршрутка):</strong> Ловить на дороге у отеля. Нужны те, где написано <strong>ÇOLAKLI - SİDE</strong>. Стоит копейки (1-2€), ходят часто, но только до вечера (примерно до 20:00-22:00).</li>
-            <li><strong>Такси:</strong> Желтые машины у отеля. Стоит около 25-35€ за машину до Сиде. Идеально, чтобы вернуться ночью из клубов. О цене поездки договариваться <strong>ДО</strong> того, как сели.</li>
+            <li class="lang-ru"><strong>Долмуш (Маршрутка):</strong> Ловить на дороге у отеля. Нужны те, где написано <strong>ÇOLAKLI - SİDE</strong>. Стоит копейки (1-2€), ходят часто, но только до вечера (примерно до 20:00-22:00).</li>
+            <li class="lang-lv"><strong>Dolmušs (Maršrutka):</strong> Jāķer uz ceļa pie viesnīcas. Vajag tos, kur rakstīts <strong>ÇOLAKLI - SİDE</strong>. Maksā kapeikas (1-2€), kursē bieži, bet tikai līdz vakaram (aptuveni līdz 20:00-22:00).</li>
+            
+            <li class="lang-ru"><strong>Такси:</strong> Желтые машины у отеля. Стоит около 25-35€ за машину до Сиде. Идеально, чтобы вернуться ночью из клубов. О цене поездки договариваться <strong>ДО</strong> того, как сели.</li>
+            <li class="lang-lv"><strong>Taksi:</strong> Dzeltenās mašīnas pie viesnīcas. Maksā ap 25-35€ par mašīnu līdz Sidei. Ideāli, lai naktī atgrieztos no klubiem. Par cenu jāvienojas <strong>PIRMS</strong> iekāpšanas.</li>
         </ul>
     </div>
 
     <footer>
-        <p>Мальчишник 2026. Let's make some noise. 🍻</p>
+        <p class="lang-ru">Мальчишник 2026. Let's make some noise. 🍻</p>
+        <p class="lang-lv">Vecpuišu ballīte 2026. Let's make some noise. 🍻</p>
     </footer>
 </div>
+
+<script>
+    function setLang(lang) {
+        // Управляем классами тега body
+        if (lang === 'ru') {
+            document.body.classList.add('ru-active');
+            document.body.classList.remove('lv-active');
+        } else {
+            document.body.classList.add('lv-active');
+            document.body.classList.remove('ru-active');
+        }
+
+        // Обновляем активный статус кнопок
+        const buttons = document.querySelectorAll('.lang-btn');
+        buttons.forEach(btn => btn.classList.remove('active'));
+        
+        // Добавляем активный класс нажатой кнопке
+        event.target.classList.add('active');
+    }
+</script>
 
 </body>
 </html>
